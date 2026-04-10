@@ -13,7 +13,7 @@ public class Vol {
     private Aeroport aeroportDepart;
     private Aeroport aeroportArrivee;
     private Pilote pilote;
-    private ArrayList<Employe> equipageAvion;
+    private ArrayList<Employe> equipageAvion = new ArrayList<>();
 
     public Vol(String paysOrigine, String paysDestination, LocalDate dateHeureDepart, LocalDate getDateHeureArrivee, String etat, Avion avion, Aeroport aeroportDepart, Aeroport aeroportArrivee, String numeroVol) {
         this.paysOrigine = paysOrigine;
