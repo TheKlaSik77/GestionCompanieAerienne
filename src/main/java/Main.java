@@ -29,7 +29,7 @@ public class Main {
         personnes.add(personnel2);
         personnes.add(personnel3);
 
-        System.out.println("========== LISTE DES PERSONNES ==========");
+        System.out.println("------------- LISTE DES PERSONNES -------------");
         for (Personne p : personnes) {
             System.out.println(p.obtenirInfos());
             if (p instanceof Employe) {
@@ -52,21 +52,14 @@ public class Main {
         avions.add(avion2);
         avions.add(avion3);
 
-        Vol vol1 = new Vol("France", "États-Unis",
-                LocalDate.of(2025, 6, 15), LocalDate.of(2025, 6, 15),
-                "Programmé", avion2, cdg, jfk, "AF001");
-        Vol vol2 = new Vol("France", "Royaume-Uni",
-                LocalDate.of(2025, 6, 16), LocalDate.of(2025, 6, 16),
-                "Programmé", avion1, cdg, heathrow, "AF200");
-        Vol vol3 = new Vol("Royaume-Uni", "États-Unis",
-                LocalDate.of(2025, 7, 1), LocalDate.of(2025, 7, 1),
-                "Programmé", avion3, heathrow, jfk, "BA050");
+        Vol vol1 = new Vol("France", "États-Unis", LocalDate.of(2025, 6, 15), LocalDate.of(2025, 6, 15), "Programmé", avion2, cdg, jfk, "AF001");
+        Vol vol2 = new Vol("France", "Royaume-Uni", LocalDate.of(2025, 6, 16), LocalDate.of(2025, 6, 16), "Programmé", avion1, cdg, heathrow, "AF200");
+        Vol vol3 = new Vol("Royaume-Uni", "États-Unis", LocalDate.of(2025, 7, 1), LocalDate.of(2025, 7, 1), "Programmé", avion3, heathrow, jfk, "BA050");
         vols.add(vol1);
         vols.add(vol2);
         vols.add(vol3);
 
-        System.out.println("\n========== AFFECTATION ÉQUIPAGES ==========");
-
+        System.out.println("\n------------- AFFECTATION ÉQUIPAGES -------------");
         vol1.setPilote(pilote1);
         vol1.ajouterMembreEquipage(personnel1);
         vol1.ajouterMembreEquipage(personnel2);
@@ -81,8 +74,7 @@ public class Main {
         vol3.ajouterMembreEquipage(personnel3);
         System.out.println("Vol BA050 : Pilote Maurice + Jade & Sophie affectées");
 
-        System.out.println("\n========== RÉSERVATIONS ==========");
-
+        System.out.println("\n------------- RÉSERVATIONS -------------");
         Reservation res1 = new Reservation("RES-001", LocalDate.now(), "Confirmée", passager1, vol1);
         Reservation res2 = new Reservation("RES-002", LocalDate.now(), "Confirmée", passager2, vol1);
         Reservation res3 = new Reservation("RES-003", LocalDate.now(), "Confirmée", passager3, vol2);
@@ -97,15 +89,23 @@ public class Main {
         System.out.println("RES-003 : Alistair -> AF200 (Paris->Londres) - Confirmée");
         System.out.println("RES-004 : Kylian -> BA050 (Londres->New York) - En attente");
 
-        System.out.println("\n========== ANNULATION VOL ==========");
+        System.out.println("\n------------- EXPORT FICHIERS -------------");
+        GestionFichiers.exporterVols(vols, "csv/vols.csv");
+        GestionFichiers.exporterReservations(reservations, "reservations.csv");
+
+        System.out.println("\n------------- IMPORT FICHIERS -------------");
+        ArrayList<Vol> volsImportes = GestionFichiers.importerVols("csv/vols.csv");
+        System.out.println(volsImportes.size() + " vol(s) importé(s) depuis csv/vols.csv");
+
+        System.out.println("\n------------- ANNULATION VOL -------------");
         vol2.annulerVol();
         System.out.println("Vol AF200 annulé");
 
-        System.out.println("\n========== CHANGEMENT AVION ==========");
+        System.out.println("\n------------- CHANGEMENT AVION -------------");
         vol1.setAvion(avion3);
         System.out.println("Vol AF001 : avion changé pour Airbus A350");
 
-        System.out.println("\n========== RÉCAPITULATIF ==========");
+        System.out.println("\n------------- RÉCAPITULATIF -------------");
         System.out.println("Nombre de personnes : " + personnes.size());
         System.out.println("Nombre de vols : " + vols.size());
         System.out.println("Nombre d'avions : " + avions.size());

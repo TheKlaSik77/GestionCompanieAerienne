@@ -1,0 +1,5 @@
+numeroReservation|dateReservation|status|passeportPassager|nomPassager|numeroVol
+RES-001|2026-04-17|Confirmée|FR123456|Kylian|AF001
+RES-002|2026-04-17|Confirmée|FR789012|Lucas|AF001
+RES-003|2026-04-17|Confirmée|UK345678|Alistair|AF200
+RES-004|2026-04-17|En attente|FR123456|Kylian|BA050

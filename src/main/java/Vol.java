@@ -27,21 +27,21 @@ public class Vol {
         this.numeroVol = numeroVol;
     }
 
-    public void setPilote(Pilote pilote){
-        this.pilote = pilote;
-    }
+    public String getNumeroVol() { return numeroVol; }
+    public String getPaysOrigine() { return paysOrigine; }
+    public String getPaysDestination() { return paysDestination; }
+    public LocalDate getDateHeureDepart() { return dateHeureDepart; }
+    public LocalDate getDateHeureArrivee() { return getDateHeureArrivee; }
+    public String getEtat() { return etat; }
 
-    public void setAvion(Avion avion){
-        this.avion = avion;
-    }
+    public void setPilote(Pilote pilote) { this.pilote = pilote; }
+    public void setAvion(Avion avion) { this.avion = avion; }
 
-    public void ajouterMembreEquipage(Employe employe){
+    public void ajouterMembreEquipage(Employe employe) {
         this.equipageAvion.add(employe);
     }
 
-    public void annulerVol(){
+    public void annulerVol() {
         this.etat = "Annulé";
     }
-
-
 }
